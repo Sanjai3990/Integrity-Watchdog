@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Error</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>An Error Occurred 🚨</h1>
+        </header>
+        
+        <div class="card result-card">
+            <h2>Something went wrong</h2>
+            <p>{{ message }}</p>
+            <p>Please go back and try again with a valid file.</p>
+        </div>
+        <a href="/" class="back-link">&larr; Back to Home</a>
+    </div>
+</body>
+</html>

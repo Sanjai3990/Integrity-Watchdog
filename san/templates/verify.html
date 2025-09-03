@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Verify Transaction</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Verify Transaction</h1>
+            <p>Transaction ID: <code>{{ transaction['unique_id'] }}</code></p>
+        </header>
+        
+        <div class="card">
+            <h2>Original Package Details</h2>
+            <p><strong>Original Filename/Package Name:</strong> {{ transaction['filename'] }}</p>
+            <p><strong>Original Hash:</strong> <code>{{ transaction['original_hash'] }}</code></p>
+        </div>
+
+        <div class="card">
+            <h2>Step 2: Upload Received Package</h2>
+            <p>Add the files/folders you received back to check their integrity.</p>
+            
+            <div id="upload-area" class="file-drop-area">
+                <div id="file-list-container">
+                    <span id="file-list-placeholder">Your package is empty.</span>
+                    <ul id="file-list"></ul>
+                </div>
+                <span class="upload-link">Click to add files or <a href="#" id="add-folder-link">select a folder</a>.</span>
+            </div>
+            
+            <input type="file" id="file-input" multiple style="display: none;">
+            <input type="file" id="folder-input" webkitdirectory directory multiple style="display: none;">
+            
+            <form id="upload-form" method="post" enctype="multipart/form-data" style="display: none;">
+                <input type="file" name="file" id="zip-input">
+            </form>
+            
+            <button id="submit-btn" class="submit-main" disabled>Compare and Verify</button>
+            <div id="loading-spinner" style="display:none;">Zipping files, please wait...</div>
+        </div>
+        <a href="/" class="back-link">&larr; Back to Home</a>
+    </div>
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>

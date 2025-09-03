@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Verification Result</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Verification Result</h1>
+            <p class="status {{ 'status-match' if 'Matched' in status else 'status-mismatch' }}">
+                <strong>Status: {{ status }}</strong>
+            </p>
+        </header>
+        
+        <div class="card result-card">
+            <h2>Comparison Details for {{ transaction['filename'] }}</h2>
+            
+            {% if comparison.modified|length == 0 and comparison.created|length == 0 and comparison.deleted|length == 0 %}
+                <p class="status-match">✅ No changes were found. The contents are identical.</p>
+            {% else %}
+                {% if comparison.modified %}
+                    <h3>Modified Files</h3>
+                    <ul class="change-list">
+                    {% for file in comparison.modified %}
+                        <li class="status-modified">{{ file }}</li>
+                    {% endfor %}
+                    </ul>
+                {% endif %}
+
+                {% if comparison.created %}
+                    <h3>Added Files</h3>
+                    <ul class="change-list">
+                    {% for file in comparison.created %}
+                        <li class="status-created">{{ file }}</li>
+                    {% endfor %}
+                    </ul>
+                {% endif %}
+
+                {% if comparison.deleted %}
+                    <h3>Deleted Files</h3>
+                    <ul class="change-list">
+                    {% for file in comparison.deleted %}
+                        <li class="status-deleted">{{ file }}</li>
+                    {% endfor %}
+                    </ul>
+                {% endif %}
+            {% endif %}
+        </div>
+        <a href="/" class="back-link">&larr; Back to Home</a>
+    </div>
+</body>
+</html>

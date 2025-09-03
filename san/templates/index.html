@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Advanced Integrity Checker</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Advanced Integrity Checker 🛡️</h1>
+        </header>
+        
+        <div class="card">
+            <h2>Step 1: Create a Secure Package</h2>
+            <p>Click the area below to add files, or drag and drop files/folders.</p>
+            
+            <div id="upload-area" class="file-drop-area">
+                <div id="file-list-container">
+                    <span id="file-list-placeholder">Your package is empty.</span>
+                    <ul id="file-list"></ul>
+                </div>
+                <span class="upload-link">Click to add files or <a href="#" id="add-folder-link">select a folder</a>.</span>
+            </div>
+            
+            <input type="file" id="file-input" multiple style="display: none;">
+            <input type="file" id="folder-input" webkitdirectory directory multiple style="display: none;">
+            
+            <form id="upload-form" method="post" enctype="multipart/form-data" style="display: none;">
+                <input type="file" name="file" id="zip-input">
+            </form>
+            
+            <button id="submit-btn" class="submit-main" disabled>Generate Hash & Get ID</button>
+            <div id="loading-spinner" style="display:none;">Zipping files, please wait...</div>
+        </div>
+
+        <div class="history-card card">
+            <h2>Transaction History</h2>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Transaction ID</th>
+                        <th>Filename / Package</th>
+                        <th>Status</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for item in transactions %}
+                    <tr>
+                        <td><code>{{ item['unique_id'] }}</code></td>
+                        <td>{{ item['filename'] }}</td>
+                        <td class="status {{ 'status-match' if 'Matched' in item['status'] else 'status-mismatch' if 'Mismatched' in item['status'] else 'status-pending' }}">
+                            {{ item['status'] }}
+                        </td>
+                        <td>
+                            {% if "Pending" in item['status'] %}
+                                <a href="{{ url_for('verify', unique_id=item['unique_id']) }}" class="action-link">
+                                    Verify Received
+                                </a>
+                            {% else %}
+                                <a href="{{ url_for('result', unique_id=item['unique_id']) }}" class="action-link">
+                                    View Result
+                                </a>
+                            {% endif %}
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
